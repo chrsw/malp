@@ -1,0 +1,22 @@
+Exercise 3.23  The following subtraction instruction is located at address
+0x00012344:
+
+    loop:       addi    $t4, $t4, -8
+                sub     $t2, $t2, $t0
+                bne     $t4, $t4, loop
+
+What are the two possible values for the contents of the PC register after
+the branch instruction has executed? 0x________ 0x________
+
+Solution 3.23
+All MIPS instructions are 32 bits (4 bytes).
+
+    loop:       addi    $t4, $t4, -8     <--  0x000122340
+                sub     $t2, $t2, $t0    <--  0x000122344
+                bne     $t4, $t4, loop   <--  0x000122348
+                next instruction         <--  0x00012234C
+
+The two possible values of the PC:
+
+
+0x000122340 0x00012234C
