@@ -15,7 +15,8 @@
 #       $a1:    Contains the address of the array where the
 #               Fibonacci numbers will be stored.
 ##############################################################
-#   Main will print all the values of the array
+#   Use the simulator to find the values of the resulting
+#   array.
 #
 ##############################################################
 
@@ -29,13 +30,9 @@ main:
         la      $a0, msg1   # load address of msg1 into $a0
         syscall             # print the string
 
-        la      $a0, chico  # Initialize address Parameter
-        li      $a1, 10     # Initialize length Parameter
-        jal     Sum         # Call Sum function
-
-        move    $a0, $v0    # Sum of returned in $v0
-        li      $v0, 1      # system call code for Print Integer
-        syscall
+        la      $a1, array  # Initialize address Parameter
+        li      $a0, 10     # Initialize length Parameter
+        jal     FIB         # Call Sum function
 
         li      $v0, 10     # terminate program run and
         syscall
@@ -57,8 +54,8 @@ main:
 #
 ##############################################################
 #   Example calling sequence:
-#       la      $a0, FIB
-#       li      $a1, &array
+#       li      $a0, 10
+#       la      $a1, array
 #       jal     FIB
 #
 ##############################################################
@@ -71,23 +68,31 @@ main:
 #   Basically the next term in the Fibonacci sequence is the
 #   sum of the two previous sums.
 #   Algorithmic Description in Pseudocode:
+#   a1(0) = 1;
+#   a1(1) = 1;
+#   Start calculations with a1(2) = a1(1) + a1(0)
 #   a0 = N;
 #   a1 = &array;
 #   a2 = 0;
-#   while( a2 < 10) do
+#   while( a2 < a1) do
 #   {
 #       a2 = a2 + 1;
 #       array(a2) = array(a2-1) + array(a2-2);
 #   }
 #   Return
 ##############################################################
-FIB:    li      $v0, 0          # Initialize v0 to zero
+FIB:    li      $t0, 1          # Initialize Fibonacci sequence
+        sb      $a1, $t0
+        addi    $a1, $a1, 1
+        sb      $a1, $t0
+        xor     $t0, $t0, $t0
+        move    $t1, a0
 Loop:
         blez    $a0, Return     # If (a1 <= 0) branch to Return
-        addi    $a1, $a1, -1    # Decrement loop count
-        lw      $t0, 0($a0)     # Get a value from the array
-        addi    $a0, $a0, 4     # Increment array pointer to next word
-        add     $v0, $v0, $t0   # Add to sum
+        add     $t0, $t0, -1($a1)
+        add     $t0, $t0, -2($a1)
+        sb      $a1, $t0
+        addi    $a1, $a1, 1    # Decrement loop count
         b       Loop
 Return: jr      $ra             # Return
 
