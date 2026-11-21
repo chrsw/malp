@@ -21,7 +21,8 @@
 ##############################################################
 
         .data
-msg1:   .asciiz     "\n The first 10 of the Fibonacci sequence = "
+msg1:   .asciiz     "\n The first 10 of the Fibonacci sequence in &array"
+        .align 2
 array:  .space      40
         .globl      main
         .text
@@ -30,8 +31,8 @@ main:
         la      $a0, msg1   # load address of msg1 into $a0
         syscall             # print the string
 
-        la      $a1, array  # Initialize address Parameter
         li      $a0, 10     # Initialize length Parameter
+        la      $a1, array  # Initialize address Parameter
         jal     FIB         # Call Sum function
 
         li      $v0, 10     # terminate program run and
@@ -82,17 +83,21 @@ main:
 #   Return
 ##############################################################
 FIB:    li      $t0, 1          # Initialize Fibonacci sequence
-        sb      $a1, $t0
-        addi    $a1, $a1, 1
-        sb      $a1, $t0
-        xor     $t0, $t0, $t0
-        move    $t1, a0
+        sw      $t0, 0($a1)
+        sw      $t0, 4($a1)
+        move    $t0, $a0
+        sub     $t0, $t0, 2
+        addi    $a1, $a1, 4
 Loop:
-        blez    $a0, Return     # If (a1 <= 0) branch to Return
-        add     $t0, $t0, -1($a1)
-        add     $t0, $t0, -2($a1)
-        sb      $a1, $t0
-        addi    $a1, $a1, 1    # Decrement loop count
-        b       Loop
+        addi    $a1, $a1, 4
+        li      $t1, 0
+        li      $t2, 0
+        lw      $t2, -4($a1)
+        add     $t1, $t1, $t2
+        lw      $t2, -8($a1)
+        add     $t1, $t1, $t2
+        sw      $t1, 0($a1)
+        addi    $t0, $t0, -1
+        bgtz    $t0, Loop
 Return: jr      $ra             # Return
 
