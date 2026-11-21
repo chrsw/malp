@@ -16,28 +16,27 @@
 #               Fibonacci numbers will be stored.
 ##############################################################
 #   Use the simulator to find the values of the resulting
-#   array.
-#
+#   array. View the memory range containing `array` for the
+#   solution.
 ##############################################################
 
         .data
 msg1:   .asciiz     "\n The first 10 of the Fibonacci sequence in &array"
-        .align 2
+        .align 2            # Make sure the starting address is word-aligned
 array:  .space      40
         .globl      main
         .text
 main:
-        li      $v0, 4      # system call for Print String
-        la      $a0, msg1   # load address of msg1 into $a0
-        syscall             # print the string
+        li      $v0, 4      # System call for Print String
+        la      $a0, msg1   # Load address of msg1 into $a0
+        syscall             # Print the string
 
         li      $a0, 10     # Initialize length Parameter
         la      $a1, array  # Initialize address Parameter
-        jal     FIB         # Call Sum function
+        jal     FIB         # Call Fibonacci function
 
-        li      $v0, 10     # terminate program run and
+        li      $v0, 10     # Terminate program run and
         syscall
-
 
 
 #################### FIB Function Header #####################
@@ -46,7 +45,7 @@ main:
 ##############################################################
 #   Functional Description:
 #   This function will find the first N values in the
-#   Fibonacci sequence 
+#   Fibonacci sequence and store them in memory.
 ##############################################################
 #
 #   "N" is the number of Fibonacci numbers to generate, in $a0.
