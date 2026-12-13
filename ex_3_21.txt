@@ -1,0 +1,42 @@
+Exercise 3.21  You are given the following numbers in two's complement representation:
+
+
+                11101000
+               -00010011
+                --------
+
+Perform the binary subtraction. Did signed overflow occur? Explain how you determined
+whether or not overflow occurred.
+
+
+Solution 3.21
+To perform this subtraction operation, take the two's complement of the subtrahend and perform
+addition.
+
+First, we two's complement 00010011 by leaving the first `1` unchanged and flipping everything
+else, starting from the right.
+00010011 -> 11101101
+
+So the addition operation becomes adding two negative numbers:
+
+                11101000
+               +11101101
+                --------
+                11010101
+
+With `1` overflow bit. And since `1` matches the sign of the two operands, no signed overflow has
+occurred.
+
+Checking...
+11101000 = -24
+00011000
+
+11101101 = -19
+00010011
+
+  -24
++ -19
+   --
+  -43
+
+-43 does not overflow in 8 bits.
