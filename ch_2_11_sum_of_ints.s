@@ -7,8 +7,8 @@
 # A program to find the sum of the integers from 1 to N, where N is
 # a value read in from the keyboard.
 #########################################################################
-# Psuedocode description of algorithm:
-# main:     count << "\n Please input a va lue for N = "
+# Pseudocode description of algorithm:
+# main:     count << "\n Please input a value for N = "
 #           cin >> v0
 #           if (v0 > 0)
 #               { t0 = 0;
@@ -52,7 +52,7 @@ loop:
         syscall                         # print the string
         
         li          $v0, 1              # system call code for Print Integer
-        move        $a0, $t0            # move value t9o be printed to $a0
+        move        $a0, $t0            # move value to be printed to $a0
         syscall                         # print sum of integers
         b           main                # branch to main
 
