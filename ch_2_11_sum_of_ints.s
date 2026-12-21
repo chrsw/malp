@@ -29,7 +29,7 @@
 #########################################################################
         .data
 Prompt: .asciiz     "\n  Please input a value for N = "
-Result: .asciiz     "The sum of the integers from 1 to N is"
+Result: .asciiz     "The sum of the integers from 1 to N is "
 Bye:    .asciiz     "\n **** Adios Amigo - Have a good day ****"
         .globl      main
         .text
