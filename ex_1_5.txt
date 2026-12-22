@@ -1,0 +1,9 @@
+Exercise 1.5  Explain the difference between a bus and a control line.
+
+
+Solution 1.5
+A bus is a collection of signals representing the same type of data or value.
+A control signal is a signal or collection of signals that specify what
+operation needs to be done or what operation needs to be performed. A generic
+bus doesn't necessarily control data paths or CPU operation. Control signals
+originate from the control unit.
