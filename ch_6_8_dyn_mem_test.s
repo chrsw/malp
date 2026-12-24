@@ -1,7 +1,7 @@
 #########################################################################
 # Functional Description: A main program to test dynamic string
 # allocation functions.
-# For syscall 9 - we must specify size of dynmaic string
+# For syscall 9 - we must specify size of dynamic string
 # in bytes, but the number must be a multiple of 4
 #########################################################################
 
@@ -23,19 +23,18 @@ main:                                       # Start of code section
             move        $a0, $s1
             move        $a1, $s2
             jal         append
-            move        $a0, v0             # Returned pointer to new string
+            move        $a0, $v0            # Returned pointer to new string
             jal         print
             li          $v0, 10
             syscall
 
 #########################################################################
 # Functional Description: Create ($v0, $a0)
-# Involved a nested call to `length`
+# Involved a nested call to `length`,
 # $v0:points to a dynamically allocated string
 # $a0:points to the source string that fills the dynamically allocated
 # string
 #########################################################################
-
 create:
             addi        $sp, $sp, -8        # Allocate space
             sw          $ra, 0($sp)
@@ -54,14 +53,14 @@ create:
 createloop:
             lb          $t9, 0($t1)         # Transfer character
             sb          $t9, 0($t0)
-            addi        $t1, $t1, 1         # $a0 = length N + 1
+            addi        $t1, $t1, 1         # Increment temp pointers
             addi        $t0, $t0, 1
             bnez        $t9, createloop
             lw          $ra, 0($sp)
             lw          $a0, 4($sp)         # Save source pointer
             addi        $sp, $sp, 8         # Deallocate space
             jr          $ra
-    
+ 
 #########################################################################
 # Functional Description: Length ($v0, $a0) returns a value in $v0
 # corresponding to the length of the string pointed to by $a0.
@@ -71,7 +70,7 @@ length:
             li          $v0, -1
             move        $t1, $a0
 lengthloop:
-            lb          $t0, $a0
+            lb          $t0, 0($t1)
             addi        $t1, $t1, 1
             addi        $v0, $v0, 1
             bnez        $t0, lengthloop
@@ -120,8 +119,8 @@ append:
             addi        $t2, $t2, 1         # Increment temp pointers
             addi        $t3, $t3, 1
             bnez        $t9, xfersecond
-            lw          $ra, 0($sp)         # Deallocte space
-            addi        $sp, $sp, 16
+            lw          $ra, 0($sp)         
+            addi        $sp, $sp, 16        # Deallocate space
             jr          $ra
 
 #########################################################################
@@ -131,13 +130,4 @@ print:
             li          $v0, 4
             syscall
             jr          $ra
-
-
-
-
-
-
-
-    
-
 
